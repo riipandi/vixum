@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+
+# The npm package's gate: format, lint, types, and the tests against a real Vite, on the oldest and
+# the newest Node.js it supports, and once with the oldest peer versions package.json accepts.
+name: CI - Plugin
+
+on:
+  # A branch push is covered by its pull request run; only `main` runs on push.
+  push:
+    branches: [main]
+    paths: &paths
+      - 'plugin/**'
+      - '!plugin/**/*.md'
+      - 'examples/**'
+      - '!examples/**/*.md'
+      - 'package.json'
+      - 'bun.lock'
+      - '.oxfmtrc.json'
+      - '.oxlintrc.json'
+      - '.github/workflows/ci-plugin.yml'
+      - '.github/actions/setup-sdk-node/**'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Format, lint, and types
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js and Bun and install dependencies
+        uses: ./.github/actions/setup-sdk-node
+
+      - name: Check formatting (oxfmt)
+        run: bun run format:check
+
+      - name: Lint (oxlint)
+        run: bun run lint
+
+      - name: Type-check the plugin and the example
+        run: |
+          bun run --cwd plugin typecheck
+          bun run --cwd examples/basic typecheck
+
+      - name: Pack the package as npm would get it
+        working-directory: plugin
+        run: bun pm pack --dry-run
+
+  test:
+    name: Tests on Node.js ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.12.0', '26']
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js and Bun and install dependencies
+        uses: ./.github/actions/setup-sdk-node
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run the tests
+        run: bun run --cwd plugin test
+
+  oldest-peers:
+    name: Tests with the oldest peers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js and Bun and install dependencies
+        uses: ./.github/actions/setup-sdk-node
+
+      # The versions `peerDependencies` starts at, and the router plugin that goes with them.
+      - name: Install the oldest supported Vite and TanStack Router
+        working-directory: plugin
+        run: bun add --dev --exact vite@8.0.0 @tanstack/react-router@1.132.0 @tanstack/router-plugin@1.132.0
+
+      - name: Run the tests
+        run: bun run --cwd plugin test

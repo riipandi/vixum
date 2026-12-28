@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+
+# The crate and the plugin together: the example app over HTTP, through the Vite dev server and from
+# a build. It also holds the two packages to one version.
+name: CI - Example
+
+on:
+  # A branch push is covered by its pull request run; only `main` runs on push.
+  push:
+    branches: [main]
+    paths: &paths
+      - 'src/**'
+      - 'plugin/**'
+      - '!plugin/**/*.md'
+      - 'examples/**'
+      - '!examples/**/*.md'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'package.json'
+      - 'bun.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/ci-example.yml'
+      - '.github/actions/setup-sdk-node/**'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: example-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  example:
+    name: Crate and plugin together
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Require one version for both packages
+        run: |
+          crate=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)
+          npm=$(jq -r .version plugin/package.json)
+          echo "crate $crate, npm package $npm"
+          [ "$crate" = "$npm" ]
+
+      - name: Install the toolchain pinned in rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Restore the Cargo cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Set up Node.js and Bun and install dependencies
+        uses: ./.github/actions/setup-sdk-node
+
+      - name: Check the example in development and from a build
+        run: bun run --cwd examples/basic test

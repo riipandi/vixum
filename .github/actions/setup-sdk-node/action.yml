@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-action.json
+
+# Node.js runs Vite and the tests, because that is where the plugin's users run them. Bun, at the
+# version `packageManager` in package.json names, only installs the dependencies.
+name: setup-sdk-node
+description: Set up Node.js and Bun and install the workspace dependencies
+
+inputs:
+  node-version:
+    description: Node.js version
+    required: false
+    default: '26'
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js ${{ inputs.node-version }}
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+        package-manager-cache: false
+
+    - name: Set up Bun
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version-file: package.json
+
+    - name: Install workspace dependencies (frozen lockfile)
+      shell: bash
+      run: bun install --frozen-lockfile
