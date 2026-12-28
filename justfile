@@ -94,3 +94,17 @@ example-test *args:
 publish-check: check-version
     @cargo publish --package vixum --dry-run --locked
     @cd plugin && bun publish --dry-run
+
+[confirm('Publish vixum to crates.io? A version cannot be published twice. (y/N)')]
+[doc('Publish the crate to crates.io; needs a clean tree')]
+[group('release')]
+[no-exit-message]
+publish-crate: check-version
+    @cargo publish --package vixum --locked
+
+[confirm('Publish vite-plugin-vixum to npm? A version cannot be published twice. (y/N)')]
+[doc('Publish the plugin to npm; npm asks for approval in the browser')]
+[group('release')]
+[no-exit-message]
+publish-plugin: check-version
+    @cd plugin && bun publish
