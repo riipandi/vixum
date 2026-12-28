@@ -4,7 +4,7 @@
 [![CI Plugin](https://github.com/riipandi/vixum/actions/workflows/ci-plugin.yml/badge.svg)](https://github.com/riipandi/vixum/actions/workflows/ci-plugin.yml)
 [![CI Example](https://github.com/riipandi/vixum/actions/workflows/ci-example.yml/badge.svg)](https://github.com/riipandi/vixum/actions/workflows/ci-example.yml)
 [![crates.io](https://img.shields.io/crates/v/vixum.svg?logo=rust)](https://crates.io/crates/vixum)
-[![npm](https://img.shields.io/npm/v/vixum.svg?logo=npm)](https://www.npmjs.com/package/vixum)
+[![npm](https://img.shields.io/npm/v/vite-plugin-vixum.svg?logo=npm)](https://www.npmjs.com/package/vite-plugin-vixum)
 [![docs.rs](https://img.shields.io/docsrs/vixum?logo=docsdotrs)](https://docs.rs/vixum)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/riipandi/vixum/blob/main/LICENSE)
 
@@ -15,7 +15,7 @@ It comes in two halves that share one version:
 | Package | What it does |
 | --- | --- |
 | [`vixum` on crates.io](https://crates.io/crates/vixum) (this README) | Renders the document, serves the build, and proxies to Vite in development. |
-| [`vixum` on npm](https://github.com/riipandi/vixum/blob/main/plugin/README.md) | The Vite plugin: gives the crate the route table and Vite's HTML transforms. |
+| [`vite-plugin-vixum` on npm](https://github.com/riipandi/vixum/blob/main/plugin/README.md) | The Vite plugin: gives the crate the route table and Vite's HTML transforms. |
 
 > [!IMPORTANT]
 > Version 0.1 supports [TanStack Router](https://tanstack.com/router) only. The route table is read from its route tree, and the path matching follows its rules.
@@ -37,7 +37,7 @@ cargo add vixum
 cargo add axum
 cargo add tokio --features macros,net,rt-multi-thread
 cargo add tower-http --features fs
-npm install --save-dev vixum
+npm install --save-dev vite-plugin-vixum
 ```
 
 The crate needs Rust 1.88 or later and axum 0.8. `tower-http` is only what the example below serves files with; any `axum::Router` works.
@@ -54,7 +54,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
-import { vixum } from 'vixum'
+import { vixum } from 'vite-plugin-vixum'
 
 const vite = { host: '127.0.0.1', port: 5173 }
 

@@ -2,7 +2,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
-import { vixum } from 'vixum'
+import { vixum } from 'vite-plugin-vixum'
 
 // The browser opens the axum server, which proxies modules and assets here. The HMR socket is the
 // one connection it makes to Vite itself, so the client needs Vite's own address.

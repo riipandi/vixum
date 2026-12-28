@@ -1,6 +1,6 @@
 # The wire contract
 
-The `vixum` crate and the `vixum` npm package meet only here: two endpoints on the Vite dev server, and one file in the build output. A change to any of it lands in both packages in the same commit.
+The `vixum` crate and the `vite-plugin-vixum` npm package meet only here: two endpoints on the Vite dev server, and one file in the build output. A change to any of it lands in both packages in the same commit.
 
 ## Development
 
