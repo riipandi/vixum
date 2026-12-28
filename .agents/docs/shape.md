@@ -12,7 +12,7 @@ The repository's shape: the layout, the toolchain, and the commands.
 | `plugin/` | The npm package `vite-plugin-vixum`: `src/index.ts`, tests in `tests/` over `tests/fixture/`. `dist/` is built by `prepare` and git-ignored. |
 | `examples/basic/` | An axum, React, and TanStack Router app on both packages; `tests/example.test.ts` checks it in both modes. |
 | `package.json`, `bun.lock` | The private Bun workspace root (`plugin`, `examples/basic`) with oxfmt and oxlint. |
-| `docs/wire-contract.md` | What the crate and the plugin exchange. |
+| `docs/` | `getting-started.md` (the setup), `crate.md` (the API, matching, and limits), `wire-contract.md` (what the crate and the plugin exchange). |
 | `README.md`, `plugin/README.md` | The project's and the crate's README, and the npm package's. |
 | `.agents/`, `.claude/` | Agent docs and skills; Claude Code settings, the format hook, and subagents. |
 
@@ -31,7 +31,7 @@ The repository's shape: the layout, the toolchain, and the commands.
 | `just format`, `just format-check` | rustfmt, rumdl, oxfmt |
 | `just lint` | clippy with warnings as errors, rumdl, oxlint |
 | `just typecheck` | `tsrs` in the plugin and the example (which builds first, for the generated route tree) |
-| `just test-crate` | The crate's tests and the Rust examples of `README.md` as doctests |
+| `just test-crate` | The crate's tests and the Rust examples of `README.md` and `docs/` as doctests |
 | `just test-plugin` | The plugin's tests against a real Vite |
 | `just example-test` | The example over HTTP, in development and from a build |
 | `just doc` | The crate's docs, warnings as errors |

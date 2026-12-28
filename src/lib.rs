@@ -17,7 +17,9 @@
 
 #[cfg(doctest)]
 #[doc = include_str!("../README.md")]
-struct ReadmeDoctests;
+#[doc = include_str!("../docs/getting-started.md")]
+#[doc = include_str!("../docs/crate.md")]
+struct GuideDoctests;
 
 mod dev;
 mod page;

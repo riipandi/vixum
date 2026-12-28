@@ -12,7 +12,7 @@ repository = "https://github.com/riipandi/vixum"
 readme = "README.md"
 keywords = ["axum", "vite", "spa", "seo", "tanstack"]
 categories = ["web-programming", "web-programming::http-server"]
-include = ["/src", "/CHANGELOG.md", "/LICENSE", "/README.md"]
+include = ["/src", "/CHANGELOG.md", "/LICENSE", "/README.md", "/docs"]
 
 [lints]
 workspace = true
