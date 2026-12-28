@@ -35,8 +35,8 @@ Say which reason applied.
 
 Each step is public and permanent: a version cannot be published twice, and a yanked one stays taken. From the merged default branch (`git switch <default> && git pull --ff-only`):
 
-1. **crates.io.** `cargo publish --package vixum --locked`.
-2. **npm.** `cd plugin && bun publish`. It builds, and copies `LICENSE` in, through `prepare` and `prepack`.
+1. **crates.io.** `cargo publish --package vixum --locked`, or the owner runs `just publish-crate` in a terminal.
+2. **npm.** The owner runs `just publish-plugin` in a terminal, because npm asks for a 2FA approval in the browser. It builds, and copies `LICENSE` in, through `prepare` and `prepack`.
 3. **Tag.** `git tag vX.Y.Z && git push origin vX.Y.Z`. Never delete or move a pushed tag without asking the owner.
 4. **GitHub Release.** Write the `## [X.Y.Z]` section's body to a file under `/tmp`, then `gh release create vX.Y.Z --title "vixum vX.Y.Z" --notes-file <file> --verify-tag`.
 5. **Check.** The crates.io, docs.rs, npm, and release pages show the version, and `cargo add vixum` and `npm install vite-plugin-vixum` work in an empty project.

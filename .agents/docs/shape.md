@@ -38,6 +38,8 @@ The repository's shape: the layout, the toolchain, and the commands.
 | `just check-version` | One version in `Cargo.toml` and `plugin/package.json` |
 | `just msrv` | The crate with its `rust-version` toolchain (rustup installs it) |
 | `just publish-check` | A dry run of both registries; needs a clean tree |
+| `just publish-crate` | Publishes the crate to crates.io, after a confirmation; needs a clean tree |
+| `just publish-plugin` | Publishes the plugin to npm, after a confirmation; the owner runs it |
 | `just example-dev`, `just example-start` | The example on `http://127.0.0.1:3000` |
 
 ## CI

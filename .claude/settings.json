@@ -24,6 +24,8 @@
             "Bash(*cargo yank*)",
             "Bash(*bun publish*)",
             "Bash(*npm publish*)",
+            "Bash(*just *publish-crate*)",
+            "Bash(*just *publish-plugin*)",
             "Bash(gh release create*)",
             "Bash(git tag *)",
             "Edit(/rust-toolchain.toml)",
