@@ -21,7 +21,7 @@ The rules behind `AGENTS.md`. Read the section a change touches before touching 
 
 ## Dependencies
 
-- A new dependency needs the owner's approval. Rust versions are declared once in `[workspace.dependencies]`, with only the features used.
+- A new dependency needs the owner's approval. A Rust dependency is declared in the manifest that uses it, with only the features used. The root package inherits nothing from `[workspace]` except the lints, because Dependabot then fails with "No Cargo.toml!".
 - The crate's public API names types of `axum` only. Another crate's type there would tie users to its version.
 - `plugin/package.json` writes plain version ranges, never `catalog:` or `workspace:`: npm publishes the file as it is, and a git install reads it outside the workspace.
 - The plugin has no runtime dependencies. `vite` and `@tanstack/react-router` are peers; CI tests the oldest version each range accepts, so a new lower bound changes `ci-plugin.yml` too.

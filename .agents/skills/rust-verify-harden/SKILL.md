@@ -27,7 +27,7 @@ Fixing rules:
 1. **Check fails** — find the root cause (type error, trait bound, API change). For a crate API change, read the crate's changelog or docs.rs for the locked version before editing.
 2. **Clippy fails** — fix the code. `#[allow(...)]` only when the lint is genuinely wrong for this case, with a one-line comment saying why. Remember `-D warnings` turns `missing_docs` warnings into errors: document public items instead of silencing the lint.
 3. **Test fails** — fix the bug, not the assertion.
-4. **Workspace hygiene** (flag, fix if trivial): a member missing `[lints] workspace = true`; a dependency version written in a member instead of `[workspace.dependencies]`; a language or library feature newer than `rust-version`.
+4. **Workspace hygiene** (flag, fix if trivial): a member missing `[lints] workspace = true`; the root package inheriting a field or a dependency from `[workspace]` (it breaks Dependabot); a language or library feature newer than `rust-version`.
 
 Edition 2024 rules for new or changed code:
 
