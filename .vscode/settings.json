@@ -1,0 +1,51 @@
+{
+    "oxc.disableNestedConfig": true,
+    "oxc.fmt.disableNestedConfig": true,
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.codeActionsOnSave": {
+        "source.fixAll.oxc": "explicit"
+    },
+    "files.associations": {
+        "justfile": "just"
+    },
+    "files.exclude": {
+        "**/.tanstack": true
+    },
+    "files.readonlyInclude": {
+        "**/*.lock": true,
+        "**/routes.gen.ts": true
+    },
+    "files.watcherExclude": {
+        "**/target/**": true,
+        "**/dist/**": true
+    },
+    "search.exclude": {
+        "**/*.lock": true,
+        "**/dist/**": true,
+        "**/routes.gen.ts": true
+    },
+    "rust-analyzer.check.command": "clippy",
+    "[rust]": {
+        "editor.defaultFormatter": "rust-lang.rust-analyzer"
+    },
+    "[typescript]": {
+        "editor.inlayHints.enabled": "offUnlessPressed",
+        "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
+    "[typescriptreact]": {
+        "editor.inlayHints.enabled": "offUnlessPressed",
+        "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
+    "[markdown]": {
+        "editor.defaultFormatter": "rvben.rumdl"
+    },
+    "[toml]": {
+        "editor.defaultFormatter": "Shellomo.enhanced-toml",
+        "editor.formatOnSave": false
+    }
+}

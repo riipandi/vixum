@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "EditorConfig.EditorConfig",
+        "foxundermoon.shell-format",
+        "nefrob.vscode-just-syntax",
+        "oxc.oxc-vscode",
+        "redhat.vscode-yaml",
+        "rust-lang.rust-analyzer",
+        "rvben.rumdl",
+        "Shellomo.enhanced-toml",
+        "vitest.explorer"
+    ]
+}
