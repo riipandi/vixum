@@ -16,6 +16,10 @@ The first release of the npm package, as `vite-plugin-vixum`. The crate's code i
 - npm package: the `vixum` Vite plugin serves the HTML transform and the route table in development and writes `routes.json` in a build, with titles and descriptions from TanStack Router's `staticData`.
 - npm package: the `plugins` option gives the build's route reader the transforms the route modules need.
 
+### Changed
+
+- Crate: the README is shorter. The setup guide and the details moved to [`docs/`](https://github.com/riipandi/vixum/tree/main/docs).
+
 ### Fixed
 
 - Crate: the README and the docs name the npm package `vite-plugin-vixum`. Those of 0.1.0 say `vixum`, which does not exist on npm.

@@ -15,6 +15,7 @@ on:
       - 'Cargo.toml'
       - 'Cargo.lock'
       - 'README.md'
+      - 'docs/**'
       - 'rust-toolchain.toml'
       - 'rustfmt.toml'
       - '.github/workflows/ci-rust.yml'

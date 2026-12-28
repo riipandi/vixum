@@ -9,7 +9,7 @@ The rules behind `AGENTS.md`. Read the section a change touches before touching 
 | A change that lands… | updates |
 | --- | --- |
 | What the crate and the plugin exchange | `docs/wire-contract.md` |
-| The crate's behavior or API | `README.md` and the item's doc comment |
+| The crate's behavior or API | `docs/crate.md`, `docs/getting-started.md` for the setup, and the item's doc comment |
 | The plugin's behavior or options | `plugin/README.md` and the option's doc comment |
 | A decision and its rejected alternatives | `architecture.md` |
 | A path, tool, or command | `shape.md` |
@@ -45,6 +45,7 @@ Every made-up value names people, places, and things from Dan Brown's novels (Ro
 
 - The example and any git install use `plugin/dist`, which `prepare` builds on `bun install`. After editing `plugin/src`, run `bun run --cwd plugin build`, or the example runs the old plugin.
 - `plugin/LICENSE` is copied from the root by `prepack` and git-ignored; npm ignores a symlink.
-- `README.md` is compiled: a `rust` block in it is a doctest (`ReadmeDoctests` in `src/lib.rs`).
+- `README.md`, `docs/getting-started.md`, and `docs/crate.md` are compiled: a `rust` block in them is a doctest (`GuideDoctests` in `src/lib.rs`), so the crate ships `docs/`.
+- `README.md` stays short, because it is the crates.io page: what the library is, the install, one example, and links into `docs/`.
 - The route reader in a build is a Vite server with no config file, so it sees only `tsconfig.json` paths and the `plugins` option. A `#/` alias resolves there from Vite 8.1.
 - Vitest and Vite must run on Node.js: do not add `--bun` to a script.

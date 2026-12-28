@@ -53,7 +53,7 @@ Run the gates of the areas the branch changed, once, after a successful sync (`.
 - The crate (`src/`, `Cargo.*`): `just lint`, `just test-crate`, `just doc`, `just msrv`, and `just example-test`.
 - The plugin (`plugin/`): `just lint`, `just typecheck`, `just test-plugin`, and `just example-test`.
 - Anything wider, or both: `just verify` and `just msrv`.
-- Docs or agent files only: `just format-check` and `just lint`; a changed Rust example in `README.md` also runs `just test-crate`.
+- Docs or agent files only: `just format-check` and `just lint`; a changed Rust example in `README.md` or `docs/` also runs `just test-crate`.
 
 Do not run them again after a later fetch or a rejected push unless conflict resolution or another edit changed files since. A failure is fixed, not shipped. Ship past a failing check only when the same check fails on `origin/<default>` without these changes (check it in a temporary worktree: `git worktree add /tmp/vixum-base-<n> origin/<default>`, run the one check, `git worktree remove`), and say so in the PR body's Testing section.
 
