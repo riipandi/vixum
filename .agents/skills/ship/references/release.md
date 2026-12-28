@@ -39,4 +39,4 @@ Each step is public and permanent: a version cannot be published twice, and a ya
 2. **npm.** `cd plugin && bun publish`. It builds, and copies `LICENSE` in, through `prepare` and `prepack`.
 3. **Tag.** `git tag vX.Y.Z && git push origin vX.Y.Z`. Never delete or move a pushed tag without asking the owner.
 4. **GitHub Release.** Write the `## [X.Y.Z]` section's body to a file under `/tmp`, then `gh release create vX.Y.Z --title "vixum vX.Y.Z" --notes-file <file> --verify-tag`.
-5. **Check.** The crates.io, docs.rs, npm, and release pages show the version, and `cargo add vixum` and `npm install vixum` work in an empty project.
+5. **Check.** The crates.io, docs.rs, npm, and release pages show the version, and `cargo add vixum` and `npm install vite-plugin-vixum` work in an empty project.

@@ -10,7 +10,7 @@ The decisions and the reasoning behind them, so a settled one is not re-litigate
 
 Context: the crate needs data only Vite has, and the plugin is useless without the crate. They meet in two endpoints and one file.
 
-Decision (2026-12-28, owner): both live here, under the name `vixum` on both registries, with one version and one changelog.
+Decision (2026-12-28, owner): both live here, with one version and one changelog. The crate is `vixum`. The npm package is `vite-plugin-vixum`, because npm refuses `vixum` as too similar to `viem`; its export is still `vixum`.
 
 Consequences:
 

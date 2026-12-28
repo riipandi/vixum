@@ -9,7 +9,7 @@ The repository's shape: the layout, the toolchain, and the commands.
 | Path | Role |
 | --- | --- |
 | `Cargo.toml`, `src/` | The crate `vixum` (crates.io), and the Cargo workspace root. `lib.rs` is `Vixum` and the request split, `shell.rs` the document and the manifest's entry tags, `page.rs` a page's head, `routes.rs` the route table and matching, `dev.rs` the Vite dev server client. |
-| `plugin/` | The npm package `vixum`: `src/index.ts`, tests in `tests/` over `tests/fixture/`. `dist/` is built by `prepare` and git-ignored. |
+| `plugin/` | The npm package `vite-plugin-vixum`: `src/index.ts`, tests in `tests/` over `tests/fixture/`. `dist/` is built by `prepare` and git-ignored. |
 | `examples/basic/` | An axum, React, and TanStack Router app on both packages; `tests/example.test.ts` checks it in both modes. |
 | `package.json`, `bun.lock` | The private Bun workspace root (`plugin`, `examples/basic`) with oxfmt and oxlint. |
 | `docs/wire-contract.md` | What the crate and the plugin exchange. |

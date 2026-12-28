@@ -1,4 +1,4 @@
-# vixum
+# vite-plugin-vixum
 
 The Vite side of the [`vixum` Rust crate](https://crates.io/crates/vixum). The crate lets an [axum](https://github.com/tokio-rs/axum) server render the HTML document of a Vite single-page app, so every page has its own title, description, and HTTP status. This plugin gives the server what only Vite knows:
 
@@ -13,7 +13,7 @@ It does nothing useful without the crate. Start with the [project README](https:
 ## Install
 
 ```sh
-npm install --save-dev vixum
+npm install --save-dev vite-plugin-vixum
 ```
 
 It needs Vite 8, `@tanstack/react-router` 1.132 or later, and Node.js 22.12 or later.
@@ -26,7 +26,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
-import { vixum } from 'vixum'
+import { vixum } from 'vite-plugin-vixum'
 
 const vite = { host: '127.0.0.1', port: 5173 }
 

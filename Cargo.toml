@@ -1,7 +1,7 @@
 [package]
 name = "vixum"
 description = "A server-rendered document shell for a Vite SPA on axum"
-version = "0.1.0"
+version = "0.1.1"
 # Written out, not inherited from `[workspace]`: Dependabot fails with "No Cargo.toml!" when the package
 # at the repository root inherits a field or a dependency.
 edition = "2024"

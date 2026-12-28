@@ -1,6 +1,6 @@
 {
-    "name": "vixum",
-    "version": "0.1.0",
+    "name": "vite-plugin-vixum",
+    "version": "0.1.1",
     "description": "The Vite side of the vixum Rust crate: axum renders the HTML document of a Vite SPA",
     "keywords": [
         "axum",
