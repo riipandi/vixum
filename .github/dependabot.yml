@@ -17,6 +17,8 @@ updates:
     commit-message:
       prefix: 'chore(deps)'
 
+  # Needs a root Cargo.toml whose package inherits nothing but lints from `[workspace]`; otherwise the
+  # job stops with "No Cargo.toml!".
   - package-ecosystem: cargo
     directory: /
     schedule:
