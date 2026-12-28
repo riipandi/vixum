@@ -1,0 +1,18 @@
+{
+    "name": "vixum-workspace",
+    "private": true,
+    "workspaces": ["plugin", "examples/basic"],
+    "type": "module",
+    "scripts": {
+        "format": "oxfmt --write plugin examples",
+        "format:check": "oxfmt --check plugin examples",
+        "lint": "oxlint plugin examples",
+        "lint:fix": "oxlint --fix plugin examples"
+    },
+    "devDependencies": {
+        "oxfmt": "^0.84.0",
+        "oxlint": "^1.99.0",
+        "tsrs": "7.1.0"
+    },
+    "packageManager": "bun@1.5.0"
+}

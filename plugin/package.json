@@ -1,0 +1,58 @@
+{
+    "name": "vixum",
+    "version": "0.1.0",
+    "description": "The Vite side of the vixum Rust crate: axum renders the HTML document of a Vite SPA",
+    "keywords": [
+        "axum",
+        "rust",
+        "seo",
+        "spa",
+        "tanstack-router",
+        "vite",
+        "vite-plugin"
+    ],
+    "homepage": "https://github.com/riipandi/vixum/tree/main/plugin#readme",
+    "bugs": "https://github.com/riipandi/vixum/issues",
+    "license": "MIT",
+    "author": "Aris Ripandi",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/riipandi/vixum.git",
+        "directory": "plugin"
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsrs -p tsconfig.build.json",
+        "prepare": "tsrs -p tsconfig.build.json",
+        "prepack": "cp ../LICENSE LICENSE",
+        "typecheck": "tsrs --noEmit",
+        "test": "vitest run"
+    },
+    "devDependencies": {
+        "@tanstack/react-router": "^1.172.1",
+        "@tanstack/router-plugin": "^1.170.3",
+        "@types/node": "^26.6.12",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "tsrs": "7.1.0",
+        "vite": "^8.4.5",
+        "vitest": "^5.1.2"
+    },
+    "peerDependencies": {
+        "@tanstack/react-router": "^1.132.0",
+        "vite": "^8.0.0"
+    },
+    "engines": {
+        "node": ">=22.12.0"
+    }
+}

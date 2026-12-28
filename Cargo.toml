@@ -1,0 +1,52 @@
+[package]
+name = "vixum"
+description = "A server-rendered document shell for a Vite SPA on axum"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["axum", "vite", "spa", "seo", "tanstack"]
+categories = ["web-programming", "web-programming::http-server"]
+include = ["/src", "/CHANGELOG.md", "/LICENSE", "/README.md"]
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+hyper-util.workspace = true
+serde_json.workspace = true
+tower.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+tower-http.workspace = true
+
+[workspace]
+resolver = "3"
+members = ["examples/basic"]
+
+[workspace.package]
+edition = "2024"
+# `let` chains need 1.88. CI builds the crate with exactly this version.
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/riipandi/vixum"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unreachable_pub = "deny"
+private_interfaces = "deny"
+
+[workspace.dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio", "tracing"] }
+hyper-util = { version = "0.1.22", default-features = false, features = ["client-legacy", "http1", "tokio"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["macros", "net", "rt-multi-thread"] }
+tower = { version = "0.5.3", default-features = false, features = ["util"] }
+tower-http = { version = "0.7.1", features = ["fs"] }
+tracing = { version = "0.1.45", default-features = false, features = ["std"] }
+vixum = { path = "." }

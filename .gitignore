@@ -1,0 +1,43 @@
+/.idea
+.DS_Store
+.DS_Store?
+Thumbs.db
+Desktop.ini
+/target/
+/[Tt]emp/
+/[Tt]mp/
+node_modules/
+.tanstack/
+routes.gen.ts
+.vite/
+.rumdl_cache/
+*tsbuildinfo
+*.log
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.bak
+*.pid
+*~
+
+# Claude Code: personal settings, the scheduler lock, and the worktrees agents create
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+/.claude/worktrees/
+
+# Copied from the root when the npm package is packed
+/plugin/LICENSE
+
+# Output
+dist/
+*.tgz
+.cache
+.output
+.vitest
+.temp
+.tmp
+
+# Envars
+.env
+.env.*
+!.env.example
