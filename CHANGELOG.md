@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-28
 
 The first release: an axum server renders the HTML document of a Vite single-page app that uses TanStack Router.
 
@@ -20,4 +20,5 @@ The first release: an axum server renders the HTML document of a Vite single-pag
 - npm package: the `vixum` Vite plugin serves the HTML transform and the route table in development and writes `routes.json` in a build, with titles and descriptions from TanStack Router's `staticData`.
 - npm package: the `plugins` option gives the build's route reader the transforms the route modules need.
 
-[Unreleased]: https://github.com/riipandi/vixum/commits/main
+[Unreleased]: https://github.com/riipandi/vixum/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/riipandi/vixum/releases/tag/v0.1.0
